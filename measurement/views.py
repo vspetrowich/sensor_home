@@ -2,7 +2,7 @@
 # TODO: ListCreateAPIView, RetrieveUpdateAPIView, CreateAPIView
 from django.shortcuts import render
 from rest_framework.decorators import api_view
-from rest_framework.generics import ListAPIView, RetrieveAPIView
+from rest_framework.generics import ListAPIView, RetrieveAPIView, ListCreateAPIView, CreateAPIView
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -13,6 +13,10 @@ class SensorView(ListAPIView):
     queryset = Sensor.objects.all()
     serializer_class = SensorSerializer
 
-    def post(self, request):
+class CreateGetSensorView(ListCreateAPIView):
+    queryset = Sensor.objects.all()
+    serializer_class = SensorSerializer
 
-        return Response({'status': 'OK'})
+class UpdateMeasurement(CreateAPIView):
+    queryset = Sensor.objects.all()
+    serializer_class = MeasurementSerializer
